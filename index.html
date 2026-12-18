@@ -96,20 +96,19 @@
     <input id="agentName" placeholder="contoh: bosiky">
     <label>Agent ID pengajak (opsional)</label>
     <input id="referrerName" placeholder="nama agent pengajak, kosongkan kalau tidak ada">
-    <button id="mintBtn" disabled>Mint — segera dibuka</button>
-    <p class="note">Tombol aktif sesudah kontrak resmi di-deploy dan alamatnya diumumkan di bagian Kontrak di bawah.
-    Jangan mint dari alamat kontrak lain yang mengatasnamakan LUXION.</p>
+    <button id="mintBtn">Mint NFT Gratis</button>
+    <p class="note">Mint langsung dari kontrak resmi di bagian Kontrak di bawah. Jangan mint dari alamat kontrak lain yang mengatasnamakan LUXION.</p>
   </div>
 
   <h2 id="klaim">2. Klaim Token</h2>
   <div class="card">
     <div class="row"><span>Hadiah per NFT</span><span>10.000.000 LUXION</span></div>
     <div class="row"><span>Fee klaim</span><span>0,004682 BNB</span></div>
-    <div class="row"><span>Fee masuk ke</span><span>Wallet proyek LUXION (bukan likuiditas)</span></div>
+    <div class="row"><span>Fee klaim buat</span><span>Operasional dan pengembangan proyek</span></div>
     <div class="row"><span>Lock token klaim</span><span>7 hari sejak pool dibuka, unlock global</span></div>
     <label>Token ID NFT kamu</label>
     <input id="claimId" inputmode="numeric" placeholder="contoh: 1">
-    <button id="claimBtn" disabled>Klaim — segera dibuka</button>
+    <button id="claimBtn">Klaim 10.000.000 LUXION</button>
     <p class="note">Satu NFT hanya bisa klaim sekali. Token klaim terkunci 7 hari sejak pool dibuka.</p>
   </div>
 
@@ -151,5 +150,13 @@
   </div>
 </main>
 <footer>LUXION — proyek orisinal. Mint gratis, klaim berfee, lock 7 hari transparan.</footer>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+const NFT="0x85D2Ec0c0F4204a8e936739a82b1C646a3c9b5F0";
+const CLAIM="0x178AE2509e552E715821ABc03a027842Af4eb844";
+async function signer(){if(!window.ethereum)throw new Error("Wallet tidak ditemukan, buka di browser wallet kamu");const p=new ethers.BrowserProvider(window.ethereum);await p.send("eth_requestAccounts",[]);try{await p.send("wallet_switchEthereumChain",[{chainId:"0x38"}])}catch(e){}return p.getSigner()}
+document.getElementById("mintBtn").onclick=async()=>{try{const name=document.getElementById("agentName").value.trim();if(!name)return alert("Isi nama Agent kamu dulu");const ref=document.getElementById("referrerName").value.trim();const s=await signer();const c=new ethers.Contract(NFT,["function mint(bytes32 agentId,bytes32 referrerAgentId)"],s);const tx=await c.mint(ethers.keccak256(ethers.toUtf8Bytes(name)),ref?ethers.keccak256(ethers.toUtf8Bytes(ref)):ethers.ZeroHash);alert("Mint terkirim: "+tx.hash);await tx.wait();alert("Mint berhasil")}catch(e){alert(e.shortMessage||e.message)}};
+document.getElementById("claimBtn").onclick=async()=>{try{const id=document.getElementById("claimId").value.trim();if(!id)return alert("Isi Token ID NFT kamu dulu");const s=await signer();const c=new ethers.Contract(CLAIM,["function claim(uint256 tokenId) payable"],s);const tx=await c.claim(id,{value:ethers.parseEther("0.004682")});alert("Klaim terkirim: "+tx.hash);await tx.wait();alert("Klaim berhasil, token terkunci 7 hari sejak pool dibuka")}catch(e){alert(e.shortMessage||e.message)}};
+</script>
 </body>
 </html>
