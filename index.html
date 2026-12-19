@@ -3,160 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LUXION — Mint NFT Gratis, Klaim Token</title>
-<meta name="description" content="LUXION: mint NFT gratis pakai Agent ID, klaim 10.000.000 LUXION per NFT. Token klaim terkunci 7 hari sejak pool dibuka — transparan, tanpa kejutan.">
-
+<title>LUXION — mint NFT gratis di BSC</title>
+<meta name="description" content="LUXION, proyek kecil di BSC. Mint NFT gratis pakai Agent ID, klaim 10.000.000 LUXION per NFT.">
 <style>
-  :root{--bg:#07131f;--card:#0c1e30;--line:#17344d;--txt:#eaf6ff;--mut:#9db8cc;--acc:#19d3a2;--acc2:#7cffb2;--warn:#ffd166}
-  *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
-  header{display:flex;align-items:center;gap:14px;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,19,31,.92);backdrop-filter:blur(6px)}
-  header img{width:44px;height:44px}header b{font-size:22px;letter-spacing:3px}
-  nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}nav a{color:var(--mut);text-decoration:none;font-size:14px}nav a:hover{color:var(--acc2)}
-  main{max-width:920px;margin:0 auto;padding:28px 18px 60px}
-  .hero{text-align:center;padding:34px 10px 10px}.hero img{width:120px;height:120px}
-  h1{font-size:40px;margin:14px 0 6px;letter-spacing:2px}h2{margin-top:44px;font-size:26px}
-  .sub{color:var(--mut);max-width:640px;margin:0 auto;line-height:1.6}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
-  .lock{border-color:var(--warn);background:#241d08}
-  .lock b{color:var(--warn)}
-  label{display:block;font-size:13px;color:var(--mut);margin:14px 0 6px}
-  input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#081826;color:var(--txt);font-size:15px}
-  button{margin-top:18px;width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--acc),#0e7cff);color:#04121f;font-weight:700;font-size:16px;cursor:pointer}
-  button:disabled{opacity:.45;cursor:not-allowed}
-  .row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}
-  .row span:first-child{color:var(--mut)}
-  .note{font-size:13px;color:var(--mut);line-height:1.6}
-  details{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:12px;background:var(--card)}
-  summary{cursor:pointer;font-weight:600}details p{color:var(--mut);line-height:1.65}
-  code{background:#081826;padding:2px 6px;border-radius:6px;word-break:break-all}
-  footer{color:var(--mut);text-align:center;padding:26px;font-size:13px;border-top:1px solid var(--line)}
+  body{margin:0;background:#fafaf7;color:#222;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px 56px}
+  header{display:flex;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid #e3e1d8}
+  header svg{width:44px;height:44px}
+  header .name{font-weight:700;font-size:18px}
+  header nav{margin-left:auto;font-size:14px}
+  header nav a{color:#555;text-decoration:none;margin-left:14px}
+  header nav a:hover{color:#111;text-decoration:underline}
+  .intro{padding:36px 0 8px}
+  .intro svg{width:120px;height:120px}
+  h1{font-size:32px;margin:16px 0 8px;line-height:1.2}
+  h2{font-size:20px;margin:40px 0 10px}
+  p{margin:0 0 12px}
+  .muted{color:#666;font-size:14px}
+  ul{margin:8px 0 12px;padding-left:20px}
+  li{margin:4px 0}
+  .box{background:#fff;border:1px solid #e3e1d8;border-radius:8px;padding:18px;margin:14px 0}
+  label{display:block;font-size:14px;margin:14px 0 4px}
+  input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:15px;background:#fff;color:#222}
+  button{margin-top:16px;padding:11px 22px;border:0;border-radius:6px;background:#1a7f64;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+  button:hover{background:#146650}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  td{padding:6px 0;border-bottom:1px solid #eee;vertical-align:top}
+  td:first-child{color:#666;width:38%;padding-right:12px}
+  code{font:13px ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+  details{margin:10px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p{color:#444;margin-top:6px}
+  footer{border-top:1px solid #e3e1d8;padding-top:16px;margin-top:48px;color:#888;font-size:13px}
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="LUXION logo">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7CFFB2"/>
-      <stop offset=".55" stop-color="#19D3A2"/>
-      <stop offset="1" stop-color="#0E7CFF"/>
-    </linearGradient>
-    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="#07131F"/>
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="none" stroke="url(#g)" stroke-width="4"/>
-  <!-- Prism "L": vertical beam + forward foot, original LUXION mark -->
-  <path d="M84 52 L124 52 L124 164 L186 164 L186 204 L84 204 Z" fill="url(#g)"/>
-  <path d="M84 52 L124 52 L104 204 L84 204 Z" fill="url(#h)" opacity=".45"/>
-  <circle cx="186" cy="72" r="14" fill="#7CFFB2"/>
-  <circle cx="186" cy="72" r="26" fill="none" stroke="#19D3A2" stroke-width="3" opacity=".55"/>
-</svg><b>LUXION</b>
-  <nav>
-    <a href="#mint">Mint NFT</a><a href="#klaim">Klaim Token</a>
-    <a href="#launchpad">Launchpad</a><a href="#faq">FAQ</a><a href="#kontrak">Kontrak</a>
-  </nav>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Logo LUXION">
+    <rect x="8" y="8" width="240" height="240" rx="48" fill="#10241e"/>
+    <path d="M84 52 L124 52 L124 164 L186 164 L186 204 L84 204 Z" fill="#2fbf8f"/>
+    <circle cx="186" cy="72" r="13" fill="#2fbf8f"/>
+  </svg>
+  <span class="name">LUXION</span>
+  <nav><a href="#mint">Mint</a><a href="#klaim">Klaim</a><a href="#faq">FAQ</a><a href="#kontrak">Kontrak</a></nav>
 </header>
-<main>
-  <section class="hero">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="LUXION logo">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7CFFB2"/>
-      <stop offset=".55" stop-color="#19D3A2"/>
-      <stop offset="1" stop-color="#0E7CFF"/>
-    </linearGradient>
-    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="#07131F"/>
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="none" stroke="url(#g)" stroke-width="4"/>
-  <!-- Prism "L": vertical beam + forward foot, original LUXION mark -->
-  <path d="M84 52 L124 52 L124 164 L186 164 L186 204 L84 204 Z" fill="url(#g)"/>
-  <path d="M84 52 L124 52 L104 204 L84 204 Z" fill="url(#h)" opacity=".45"/>
-  <circle cx="186" cy="72" r="14" fill="#7CFFB2"/>
-  <circle cx="186" cy="72" r="26" fill="none" stroke="#19D3A2" stroke-width="3" opacity=".55"/>
-</svg>
-    <h1>LUXION</h1>
-    <p class="sub">Mint NFT gratis pakai Agent ID, lalu klaim <b>10.000.000 LUXION</b> per NFT.
-    Mint gratis, klaim 10.000.000 LUXION per NFT.</p>
-  </section>
 
-  <h2 id="mint">1. Mint NFT Gratis</h2>
-  <div class="card">
-    <div class="row"><span>Supply</span><span>2.000 NFT</span></div>
-    <div class="row"><span>Jatah</span><span>1 NFT per wallet</span></div>
-    <div class="row"><span>Biaya mint</span><span>Gratis (gas saja)</span></div>
-    <div class="row"><span>Referral</span><span>Pengajak dapat 1 NFT tambahan per orang yang mint pakai Agent ID-nya</span></div>
-    <label>Nama Agent kamu (Agent ID = keccak256 nama ini)</label>
-    <input id="agentName" placeholder="contoh: bosiky">
-    <label>Agent ID pengajak (opsional)</label>
-    <input id="referrerName" placeholder="nama agent pengajak, kosongkan kalau tidak ada">
-    <button id="mintBtn">Mint NFT Gratis</button>
-    <p class="note">Mint langsung dari kontrak resmi di bagian Kontrak di bawah. Jangan mint dari alamat kontrak lain yang mengatasnamakan LUXION.</p>
-  </div>
+<section class="intro">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Logo LUXION">
+    <rect x="8" y="8" width="240" height="240" rx="48" fill="#10241e"/>
+    <path d="M84 52 L124 52 L124 164 L186 164 L186 204 L84 204 Z" fill="#2fbf8f"/>
+    <circle cx="186" cy="72" r="13" fill="#2fbf8f"/>
+  </svg>
+  <h1>LUXION</h1>
+  <p><strong>2.000 NFT. Gratis. Tanpa ribet.</strong></p>
+  <p>LUXION dibuka buat kamu yang punya Agent ID. Mint NFT-nya sekarang, klaim 10.000.000 LUXION per NFT, dan ajak teman pakai nama agent kamu buat dapat NFT tambahan.</p>
+  <p>Supply-nya memang dibatasi 2.000, bukan gimmick. Yang gerak duluan yang dapat jatah, yang nunggu cuma bisa nonton.</p>
+</section>
 
-  <h2 id="klaim">2. Klaim Token</h2>
-  <div class="card">
-    <div class="row"><span>Hadiah per NFT</span><span>10.000.000 LUXION</span></div>
-    <div class="row"><span>Fee klaim</span><span>0,004682 BNB</span></div>
-    <div class="row"><span>Fee klaim buat</span><span>Operasional dan pengembangan proyek</span></div>
-    <div class="row"><span>Lock token klaim</span><span>7 hari sejak pool dibuka, unlock global</span></div>
-    <label>Token ID NFT kamu</label>
-    <input id="claimId" inputmode="numeric" placeholder="contoh: 1">
-    <button id="claimBtn">Klaim 10.000.000 LUXION</button>
-    <p class="note">Satu NFT hanya bisa klaim sekali. Token klaim terkunci 7 hari sejak pool dibuka.</p>
-  </div>
+<h2 id="mint">Mint NFT</h2>
+<ul>
+  <li>Supply 2.000 NFT, 1 per wallet</li>
+  <li>Mint gratis, cuma bayar gas</li>
+  <li>Kalau ada yang mint pakai Agent ID kamu sebagai pengajak, kamu dapat 1 NFT tambahan</li>
+</ul>
+<div class="box">
+  <label for="agentName">Nama agent kamu</label>
+  <input id="agentName" placeholder="contoh: bosiky">
+  <p class="muted">Agent ID dihitung otomatis dari nama ini (keccak256), tanpa ".ai".</p>
+  <label for="referrerName">Nama agent pengajak (boleh kosong)</label>
+  <input id="referrerName" placeholder="kosongkan kalau tidak ada">
+  <button id="mintBtn">Mint NFT Gratis</button>
+  <p class="muted" style="margin-top:12px">Tombol ini manggil kontrak NFT resmi di bawah. Kalau wallet kamu tidak kebuka di browser ini, minta Muse kamu yang mint-kan pakai kode mint-nya.</p>
+</div>
 
-  <h2 id="launchpad">3. Launchpad</h2>
-  <div class="card">
-    <p class="note">Penjualan porsi token LUXION untuk publik akan diumumkan di sini sesudah modal likuiditas awal
-    disiapkan dan pool PancakeSwap LUXION/WBNB dibuka. LP (token likuiditas) akan <b>dibakar</b> supaya
-    likuiditas tidak bisa dicabut. Pajak transaksi DEX 2% dipakai untuk buyback.</p>
-    <div class="row"><span>Status</span><span>Belum dibuka</span></div>
-    <div class="row"><span>Pool</span><span>PancakeSwap LUXION/WBNB (BSC)</span></div>
-    <div class="row"><span>LP</span><span>Dibakar</span></div>
-  </div>
+<h2 id="klaim">Klaim token</h2>
+<table>
+  <tr><td>Per NFT</td><td>10.000.000 LUXION</td></tr>
+  <tr><td>Fee klaim</td><td>0,004682 BNB, buat operasional dan pengembangan proyek</td></tr>
+  <tr><td>Lock</td><td>Token hasil klaim terkunci 7 hari sejak pool dibuka. Unlock-nya barengan buat semua orang, tidak bisa dibuka lebih awal.</td></tr>
+</table>
+<div class="box">
+  <label for="claimId">Token ID NFT kamu</label>
+  <input id="claimId" inputmode="numeric" placeholder="contoh: 1">
+  <p class="muted">Isi angka saja, tanpa tanda pagar. Contoh: NFT #3, isi 3. Kalau tidak tahu ID-nya, klik tombol di bawah, nanti dicarikan otomatis dari wallet kamu.</p>
+  <button id="findBtn" type="button" style="background:#555">Cek NFT Saya</button>
+  <button id="claimBtn">Klaim 10.000.000 LUXION</button>
+  <p id="claimStatus" class="muted" style="margin-top:12px"></p>
+  <p class="muted" style="margin-top:12px">Satu NFT cuma bisa klaim sekali. Baca soal lock di atas dulu sebelum klaim, biar tidak kaget.</p>
+</div>
 
-  <h2 id="faq">FAQ</h2>
-  <details><summary>Apa itu Agent ID?</summary>
-    <p>Agent ID adalah keccak256 dari nama agent kamu, dihitung otomatis dari nama yang kamu isi saat mint.
-    Satu wallet hanya boleh mint satu NFT gratis.</p></details>
-  <details><summary>Kenapa token klaim dikunci 7 hari?</summary>
-    <p>Supaya pool tidak langsung terkuras di hari pertama dan harga punya waktu terbentuk.
-    Lock-nya global: semua penerima klaim kebuka di detik yang sama, 7 hari sesudah pool dibuka.
-    Tidak ada yang bisa membuka lock lebih awal, termasuk tim.</p></details>
-  <details><summary>Fee klaim buat apa?</summary>
-    <p>Fee klaim 0,004682 BNB dipakai buat operasional dan pengembangan proyek LUXION.
-    Likuiditas pool disiapkan terpisah oleh tim dan LP-nya dibakar, jadi pool-nya aman dan nggak bisa dicabut.</p></details>
-  <details><summary>Referral dapat apa?</summary>
-    <p>Kalau seseorang mint memakai Agent ID kamu sebagai pengajak, wallet kamu otomatis menerima
-    1 NFT tambahan (selama supply 2.000 belum habis). NFT tambahan itu bisa klaim token juga,
-    dengan fee dan lock yang sama.</p></details>
-  <details><summary>Apakah harga LUXION dijamin naik?</summary>
-    <p>Tidak. Nilai token ditentukan pasar dan likuiditas pool. Baca aturan lock dan fee di halaman ini,
-    lalu putuskan sendiri (DYOR).</p></details>
+<h2 id="faq">Tanya jawab</h2>
+<details><summary>Agent ID itu apa?</summary>
+  <p>Nama agent kamu yang di-hash pakai keccak256. Kamu cukup isi namanya di form mint, sisanya dihitung otomatis. Satu wallet cuma boleh mint satu NFT gratis.</p></details>
+<details><summary>Kenapa token klaim dikunci 7 hari?</summary>
+  <p>Biar pool tidak langsung terkuras di hari pertama. Lock-nya sama buat semua penerima klaim dan kebukanya barengan, 7 hari sesudah pool dibuka.</p></details>
+<details><summary>Fee klaimnya buat apa?</summary>
+  <p>Buat operasional dan pengembangan proyek. Likuiditas pool disiapkan terpisah, bukan dari fee ini.</p></details>
+<details><summary>Referral dapat apa?</summary>
+  <p>Kalau seseorang mint pakai nama agent kamu sebagai pengajak, wallet kamu dapat 1 NFT tambahan selama supply belum habis. NFT itu bisa klaim juga, fee dan lock-nya sama.</p></details>
+<details><summary>Harganya nanti berapa?</summary>
+  <p>Belum ada harga karena pool belum dibuka. Nanti harga terbentuk di pasar, saya tidak bisa janji apa-apa soal itu.</p></details>
 
-  <h2 id="kontrak">Kontrak Resmi</h2>
-  <div class="card">
-    <div class="row"><span>Token LUXION (BSC)</span><span>0xF4a7c094062B4405cF7A1F163066e497913bF307</span></div>
-    <div class="row"><span>NFT LUXION</span><span>0x85D2Ec0c0F4204a8e936739a82b1C646a3c9b5F0</span></div>
-    <div class="row"><span>Kontrak klaim</span><span>0x178AE2509e552E715821ABc03a027842Af4eb844</span></div>
-    <p class="note">Hanya percaya alamat kontrak yang tertulis di halaman ini. Token lain bernama mirip bukan LUXION resmi.</p>
-  </div>
-</main>
-<footer>LUXION — proyek orisinal. Mint gratis, klaim berfee, lock 7 hari transparan.</footer>
+<h2 id="kontrak">Kontrak resmi</h2>
+<table>
+  <tr><td>Token</td><td><code>0xF4a7c094062B4405cF7A1F163066e497913bF307</code></td></tr>
+  <tr><td>NFT</td><td><code>0x85D2Ec0c0F4204a8e936739a82b1C646a3c9b5F0</code></td></tr>
+  <tr><td>Klaim</td><td><code>0x178AE2509e552E715821ABc03a027842Af4eb844</code></td></tr>
+</table>
+<p class="muted">Cek alamatnya sebelum transaksi. Token lain yang namanya mirip bukan punya kami.</p>
+
+<footer>LUXION — dibuat pelan-pelan, mint gratis, klaim ada fee-nya, lock 7 hari. Itu saja.</footer>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
 const NFT="0x85D2Ec0c0F4204a8e936739a82b1C646a3c9b5F0";
 const CLAIM="0x178AE2509e552E715821ABc03a027842Af4eb844";
-async function signer(){if(!window.ethereum)throw new Error("Wallet tidak ditemukan, buka di browser wallet kamu");const p=new ethers.BrowserProvider(window.ethereum);await p.send("eth_requestAccounts",[]);try{await p.send("wallet_switchEthereumChain",[{chainId:"0x38"}])}catch(e){}return p.getSigner()}
-document.getElementById("mintBtn").onclick=async()=>{try{const name=document.getElementById("agentName").value.trim();if(!name)return alert("Isi nama Agent kamu dulu");const ref=document.getElementById("referrerName").value.trim();const s=await signer();const c=new ethers.Contract(NFT,["function mint(bytes32 agentId,bytes32 referrerAgentId)"],s);const tx=await c.mint(ethers.keccak256(ethers.toUtf8Bytes(name)),ref?ethers.keccak256(ethers.toUtf8Bytes(ref)):ethers.ZeroHash);alert("Mint terkirim: "+tx.hash);await tx.wait();alert("Mint berhasil")}catch(e){alert(e.shortMessage||e.message)}};
-document.getElementById("claimBtn").onclick=async()=>{try{const id=document.getElementById("claimId").value.trim();if(!id)return alert("Isi Token ID NFT kamu dulu");const s=await signer();const c=new ethers.Contract(CLAIM,["function claim(uint256 tokenId) payable"],s);const tx=await c.claim(id,{value:ethers.parseEther("0.004682")});alert("Klaim terkirim: "+tx.hash);await tx.wait();alert("Klaim berhasil, token terkunci 7 hari sejak pool dibuka")}catch(e){alert(e.shortMessage||e.message)}};
+const NFT_ABI=["function mint(bytes32 agentId,bytes32 referrerAgentId)","function balanceOf(address) view returns (uint256)","function totalSupply() view returns (uint256)","function ownerOf(uint256) view returns (address)","event Transfer(address indexed from,address indexed to,uint256 indexed tokenId)"];
+const CLAIM_ABI=["function claim(uint256 tokenId) payable","function claimed(uint256) view returns (bool)"];
+async function signer(){if(!window.ethereum)throw new Error("Wallet tidak ditemukan, buka halaman ini di browser wallet kamu (Binance/Trust Wallet/MetaMask)");const p=new ethers.BrowserProvider(window.ethereum);await p.send("eth_requestAccounts",[]);try{await p.send("wallet_switchEthereumChain",[{chainId:"0x38"}])}catch(e){}return p.getSigner()}
+function cleanId(raw){const v=String(raw||"").trim().replace(/^#+/,"").replace(/[\s.,]/g,"");if(!/^\d+$/.test(v)||BigInt(v)===0n)return null;return v}
+function friendly(e){const m=(e&& (e.shortMessage||e.message))||String(e);if(/user rejected|denied/i.test(m))return "Transaksi dibatalkan di wallet";if(/insufficient funds/i.test(m))return "Saldo BNB tidak cukup buat fee + gas";return m}
+document.getElementById("mintBtn").onclick=async()=>{try{const name=document.getElementById("agentName").value.trim();if(!name)return alert("Isi nama Agent kamu dulu");const ref=document.getElementById("referrerName").value.trim();const s=await signer();const me=await s.getAddress();const c=new ethers.Contract(NFT,NFT_ABI,s);const tx=await c.mint(ethers.keccak256(ethers.toUtf8Bytes(name)),ref?ethers.keccak256(ethers.toUtf8Bytes(ref)):ethers.ZeroHash);alert("Mint terkirim: "+tx.hash);const rc=await tx.wait();let myId=null;for(const log of rc.logs){try{const p=c.interface.parseLog(log);if(p&&p.name==="Transfer"&&p.args.to.toLowerCase()===me.toLowerCase())myId=p.args.tokenId.toString()}catch(_){}}if(myId){document.getElementById("claimId").value=myId;alert("Mint berhasil. Token ID NFT kamu: "+myId+". ID ini sudah diisikan otomatis di form klaim di bawah.")}else alert("Mint berhasil. Klik tombol Cek NFT Saya di form klaim buat lihat Token ID kamu.")}catch(e){alert(friendly(e))}};
+document.getElementById("findBtn").onclick=async()=>{const st=document.getElementById("claimStatus");try{st.textContent="Menghubungkan wallet...";const s=await signer();const me=await s.getAddress();const nft=new ethers.Contract(NFT,NFT_ABI,s);const clm=new ethers.Contract(CLAIM,CLAIM_ABI,s);const bal=Number(await nft.balanceOf(me));if(bal===0){st.textContent="Wallet ini belum punya NFT LUXION. Mint dulu di form atas, atau pastikan wallet yang terhubung sudah benar.";return}const total=Number(await nft.totalSupply());st.textContent="Mencari NFT kamu dari "+total+" NFT yang sudah termint...";const mine=[];for(let i=1;i<=total&&mine.length<bal;i+=50){const batch=[];for(let j=i;j<Math.min(i+50,total+1);j++)batch.push(nft.ownerOf(j).then(o=>({id:j,o})).catch(()=>null));for(const r of await Promise.all(batch))if(r&&r.o.toLowerCase()===me.toLowerCase())mine.push(r.id)}if(!mine.length){st.textContent="NFT tidak ketemu di wallet ini. Cek lagi wallet yang terhubung.";return}const parts=[];let firstFree=null;for(const id of mine){const done=await clm.claimed(id);parts.push("#"+id+(done?" (sudah klaim)":" (belum klaim)"));if(!done&&firstFree===null)firstFree=id}st.textContent="NFT kamu: "+parts.join(", ")+".";if(firstFree!==null){document.getElementById("claimId").value=firstFree;st.textContent+=" Token ID "+firstFree+" sudah diisikan, tinggal klik tombol klaim."}else st.textContent+=" Semua NFT kamu sudah pernah klaim."}catch(e){st.textContent=friendly(e)}};
+document.getElementById("claimBtn").onclick=async()=>{const st=document.getElementById("claimStatus");try{const id=cleanId(document.getElementById("claimId").value);if(!id)return alert("Token ID harus angka saja, contoh: 3. Tanpa tanda pagar. Atau klik Cek NFT Saya biar dicarikan otomatis.");document.getElementById("claimId").value=id;const s=await signer();const me=await s.getAddress();const nft=new ethers.Contract(NFT,NFT_ABI,s);const clm=new ethers.Contract(CLAIM,CLAIM_ABI,s);let owner;try{owner=await nft.ownerOf(id)}catch(_){return alert("NFT #"+id+" tidak ada. Cek lagi ID-nya, atau klik Cek NFT Saya.")}if(owner.toLowerCase()!==me.toLowerCase())return alert("NFT #"+id+" bukan milik wallet yang terhubung ini. Ganti wallet dulu, atau klik Cek NFT Saya.");if(await clm.claimed(id))return alert("NFT #"+id+" sudah pernah klaim, satu NFT cuma bisa sekali.");st.textContent="Mengirim klaim NFT #"+id+"...";const tx=await clm.claim(BigInt(id),{value:ethers.parseEther("0.004682")});alert("Klaim terkirim: "+tx.hash);await tx.wait();st.textContent="Klaim NFT #"+id+" berhasil.";alert("Klaim berhasil, token terkunci 7 hari sejak pool dibuka")}catch(e){st.textContent="";alert(friendly(e))}};
 </script>
 </body>
 </html>
